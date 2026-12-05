@@ -1,0 +1,10 @@
+node_modules/
+.env
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+harness/data/
+harness/web/dist/
+harness/mandate.sig.json
+harness/dist/
+.DS_Store
