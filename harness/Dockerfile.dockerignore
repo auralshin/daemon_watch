@@ -1,0 +1,8 @@
+# Used by `docker build -f harness/Dockerfile .` from the repo root.
+**/node_modules
+**/.env
+contracts/out
+contracts/cache
+contracts/broadcast
+harness/web/dist
+docs
