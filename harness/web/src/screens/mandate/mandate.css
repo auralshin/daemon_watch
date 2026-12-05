@@ -1,0 +1,71 @@
+/* Mandate screen. Tokens come from theme.css; classes are md- prefixed. */
+.md-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+.md-grid > .s12 { grid-column: span 12; }
+.md-grid > .s8 { grid-column: span 8; }
+.md-grid > .s4 { grid-column: span 4; }
+@media (max-width: 1180px) {
+  .md-grid > .s8, .md-grid > .s4 { grid-column: span 12; }
+}
+.md-errtext { overflow-wrap: anywhere; unicode-bidi: plaintext; }
+.md-h { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; }
+.md-line { margin: 0; padding: 8px 12px; }
+.md-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+
+/* ---------- header line ---------- */
+.md-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding: 10px 12px; }
+.md-head-id { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.md-facts { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0; min-width: 0; }
+.md-fact { display: flex; flex-direction: column; min-width: 0; }
+.md-fact dd, .md-signer, .md-hash { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin: 0; min-width: 0; }
+.md-fact dd { min-height: 24px; }
+
+/* ---------- approvals ---------- */
+.md-appr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; padding: 10px 12px; border-top: 1px solid var(--line); }
+.md-appr:first-child { border-top: 0; }
+.md-appr-what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-width: 0; }
+.md-appr-sum { font-weight: 600; min-width: 0; }
+.md-appr-usd { font-size: 16px; line-height: 22px; font-weight: 600; }
+.md-appr-what > .t-12 { flex-basis: 100%; }
+.md-appr-act { display: flex; gap: 8px; }
+.md-more { grid-column: 1 / -1; min-width: 0; }
+.md-more > summary { width: max-content; cursor: pointer; font-size: 12px; line-height: 16px; color: var(--text1); }
+.md-more[open] > summary { margin-bottom: 8px; }
+
+/* ---------- limits ---------- */
+/* Columns, not grid: groups of uneven height pack without holes. */
+.md-limits { columns: 320px; column-gap: 32px; }
+.md-lgroup { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; break-inside: avoid; min-width: 0; }
+.md-lgroup:last-child { margin-bottom: 0; }
+.md-lgroup > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.md-lrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.md-lrow-read { margin-left: auto; font-size: 12px; line-height: 16px; white-space: nowrap; }
+
+/* ---------- integrity and ENS ---------- */
+.md-verdict { margin: 0; padding: 10px 12px 6px; font-weight: 600; }
+/* ENS values wrap; the copy button is taller than a text line, so its cell has less padding. */
+.md-wrap .table td { height: auto; padding-block: 5px; white-space: normal; vertical-align: top; overflow-wrap: anywhere; }
+.md-wrap .table td:first-child { white-space: nowrap; }
+.md-wrap .table td:last-child { padding-block: 2px; }
+.md-ens { border-top: 1px solid var(--line); container-type: inline-size; }
+.md-ens > summary { padding: 8px 12px; cursor: pointer; }
+.md-ens-name { display: flex; align-items: center; gap: 4px; padding: 0 12px 4px; overflow-wrap: anywhere; }
+.md-ctx { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 8px; }
+.md-ctx-row { display: contents; }
+.md-ctx-bad { gap: 2px; }
+/* Too narrow for three columns (the side panel, a phone): each record is its name and copy button on one line, the value below at full width. */
+@container (max-width: 559px) {
+  .md-wrap .table thead { display: none; }
+  .md-wrap .table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-block: 4px; border-bottom: 1px solid var(--hairline); }
+  .md-wrap .table td { border: 0; padding-block: 0; }
+  .md-wrap .table td:first-child { color: var(--text2); }
+  .md-wrap .table td:nth-child(2) { grid-area: 2 / 1 / auto / -1; padding-bottom: 4px; }
+}
+
+/* ---------- operator controls ---------- */
+.md-ops { display: flex; flex-wrap: wrap; gap: 8px; }
+.md-note { margin: 8px 0 0; }
+
+/* ---------- memory ---------- */
+.md-list { display: flex; flex-direction: column; max-height: 640px; overflow: auto; }
+.md-mem { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); }
+.md-mem:first-child { border-top: 0; }

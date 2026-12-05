@@ -1,0 +1,141 @@
+/* Agent screen. Tokens come from theme.css; classes are prefixed ag-. */
+/* The form, with watch mode and memory under it, beside the run log. */
+.ag {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--gap);
+  height: 100%;
+  min-height: 600px;
+}
+.ag > .panel { min-height: 0; }
+
+/* ---------- new run ---------- */
+.ag-form { gap: 12px; }
+.ag-prompt { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; cursor: help; }
+.ag-poison { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.ag-poison p { margin: 0; }
+.ag-poison .switch { color: var(--text0); }
+.ag-poison[data-on] .switch { color: var(--down); }
+
+/* ---------- run log ---------- */
+.ag-center { grid-column: 2; grid-row: 1 / -1; container-type: inline-size; }
+.ag-center .panel-head { padding-left: 2px; }
+.ag-center .panel-title { overflow: hidden; }
+.ag-center .panel-body { display: flex; flex-direction: column; overflow: hidden; }
+.ag-sum { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 6px 12px; border-bottom: 1px solid var(--line); color: var(--text1); flex: none; }
+.ag-log { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.ag-waiting { display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
+.ag-steps { list-style: none; margin: 0; padding: 0; }
+.ag-step { border-bottom: 1px solid var(--hairline); }
+.ag-step[data-tone="down"] { --rt: var(--down); }
+.ag-step[data-tone="warn"] { --rt: var(--warn); }
+.ag-step[data-tone] > .ag-row { border-left: 2px solid var(--rt); padding-left: 10px; }
+/* One step. Narrow first: tool, checks and the toggle on a line, then the action, then the result. */
+.ag-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 62px 24px;
+  grid-template-areas: "n tool dots more" ". subject subject subject" ". result result result";
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: baseline;
+  padding: 5px 6px 5px 12px;
+}
+.ag-row > :first-child { grid-area: n; }
+.ag-tool { grid-area: tool; font-weight: 500; overflow-wrap: anywhere; }
+.ag-subject { grid-area: subject; min-width: 0; }
+.ag-dots { grid-area: dots; }
+.ag-result { grid-area: result; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+.ag-result > .pill, .ag-decide { align-self: center; }
+.ag-decide { display: inline-flex; gap: 6px; }
+.ag-verdict { font-weight: 500; white-space: nowrap; }
+.ag-more { grid-area: more; align-self: start; height: 18px; }
+.ag-more svg { transition: transform var(--t-press) var(--ease); }
+.ag-more[aria-expanded="true"] svg { transform: rotate(90deg); }
+.ag-loghead {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  align-items: center;
+  height: 28px;
+  padding-block: 0;
+  background: var(--bg1);
+  border-bottom: 1px solid var(--line);
+  color: var(--text2);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ag-detail { display: flex; flex-direction: column; gap: 8px; padding: 4px 12px 12px; }
+.ag-final { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+.ag-final h3 { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; }
+
+/* Wider centre column: the action joins the first line, then the result gets its own column. */
+@container (min-width: 560px) {
+  .ag-row {
+    grid-template-columns: 28px 120px minmax(0, 1fr) 62px 24px;
+    grid-template-areas: "n tool subject dots more" ". result result result result";
+  }
+  .ag-loghead { display: grid; }
+  .ag-loghead > :last-child { display: none; }
+  .ag-detail { padding-left: 52px; }
+}
+@container (min-width: 720px) {
+  .ag-row {
+    grid-template-columns: 28px 120px minmax(0, 1fr) 62px minmax(0, 1.8fr) 24px;
+    grid-template-areas: "n tool subject dots result more";
+  }
+  .ag-loghead > :last-child { display: block; }
+  /* A step with no checks, or no action either, lets its result use the empty columns. */
+  .ag-row[data-span="dots"] .ag-result { grid-column: dots-start / result-end; }
+  .ag-row[data-span="subject"] .ag-result { grid-column: subject-start / result-end; }
+}
+
+/* ---------- saved sessions ---------- */
+/* The first message takes the spare width and is cut with an ellipsis; cells stay on one line. */
+.ag-sess-title { width: 100%; max-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ag-transcript { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+.ag-transcript p { margin: 0; }
+.ag-sess-meta { flex-wrap: wrap; }
+.ag-turns { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- watch mode (when configured) over memory: as tall as their content, under the form ---------- */
+.ag-right { grid-column: 1; grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: var(--gap); min-height: 0; max-height: 100%; }
+.ag-right > .ag-mem-panel { min-height: 0; }
+/* The column is narrow: the title is never cut, the filter tabs sit closer and scroll if they must. */
+.ag-mem-panel .panel-title { flex: none; }
+.ag-mem-panel .tab { padding: 0 4px; }
+.ag-watch { flex: none; }
+.ag-watch-body { gap: 10px; }
+.ag-triggers { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
+.ag-trigger { display: flex; flex-direction: column; gap: 2px; padding: 5px 0; border-bottom: 1px solid var(--hairline); }
+.ag-trigger-id { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ag-watch-run { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+
+.ag-mems { list-style: none; margin: 0; padding: 0; }
+.ag-mem { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--hairline); }
+.ag-mem-head { flex-wrap: wrap; }
+
+/* Watch mode never fits under the form, so it takes a third column as soon as there is one to give. */
+@media (min-width: 1101px) {
+  .ag:has(.ag-watch) { grid-template-columns: 280px minmax(0, 1fr) 320px; }
+  .ag:has(.ag-watch) > .ag-right { grid-column: 3; grid-row: 1 / -1; }
+  .ag-watch ~ .ag-mem-panel:has(.ag-mem) { min-height: 240px; }
+}
+/* Notes alone get the column only when the log beside it stays as wide as it is at 1280. */
+@media (min-width: 1600px) {
+  .ag[data-side] { grid-template-columns: 280px minmax(0, 1fr) 320px; }
+  .ag[data-side] > .ag-right { grid-column: 3; grid-row: 1 / -1; }
+  .ag-right > .ag-mem-panel:has(.ag-mem) { min-height: 240px; }
+}
+/* Too narrow for three columns: watch mode and memory go below both and the page scrolls. */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .ag:has(.ag-watch) { grid-template-rows: minmax(520px, 1fr) auto; height: auto; }
+  .ag:has(.ag-watch) > .ag-center { grid-row: 1; }
+  .ag:has(.ag-watch) > .ag-right { grid-column: 1 / -1; max-height: none; }
+}
+@media (max-width: 720px) {
+  .ag { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; min-height: 0; }
+  .ag-center, .ag-right { grid-column: auto; grid-row: auto; }
+  .ag-right { max-height: none; }
+}

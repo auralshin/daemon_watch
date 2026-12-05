@@ -1,0 +1,92 @@
+/* Audit screen. Tokens come from theme.css; classes are au- prefixed. */
+.au { display: flex; flex-direction: column; gap: var(--gap); height: 100%; min-height: 600px; }
+
+/* Summary sentence, then one name + count per layer */
+.au-top { flex: none; }
+.au-sum { margin: 0; padding: 10px 12px; font-size: 14px; line-height: 20px; border-bottom: 1px solid var(--line); }
+.au-sum b { font-weight: 600; }
+.au-sum-part { white-space: nowrap; }
+/* Dotted underline: this count filters the feed. */
+.au-sum-btn { padding: 0; border: 0; background: transparent; cursor: pointer; text-decoration: underline dotted var(--text2); text-underline-offset: 3px; }
+.au-sum-btn:hover, .au-sum-btn[aria-pressed="true"] { text-decoration: underline; }
+.au-layers { display: grid; grid-template-columns: 140px repeat(8, minmax(0, 1fr)); }
+.au-layers-title { display: flex; align-items: center; padding: 0 12px; }
+.au-layer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--t-hover) var(--ease);
+}
+.au-layer:hover { background: var(--bg2); }
+.au-layer[aria-pressed="true"] { background: var(--bg3); }
+.au-layer .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.au-layer-n { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--text2); }
+.au-layer[data-hit] .au-layer-n { color: var(--text0); }
+
+/* Feed */
+.au-feed { flex: 1 1 auto; min-height: 380px; }
+.au-feed .panel-head { padding-left: 2px; }
+.au-feed .panel-title { overflow: hidden; }
+.au-feed .panel-body { display: flex; flex-direction: column; overflow: hidden; }
+.au-count { white-space: nowrap; }
+.au-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.au-filters .select { width: auto; min-width: 140px; }
+.au-search { flex: 1 1 200px; max-width: 300px; }
+.au-tests { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.au-scen { width: auto; height: 24px; max-width: 280px; min-width: 0; }
+.au-scen select { font-size: 12px; padding: 0 22px 0 8px; }
+.au-scroll { position: relative; flex: 1 1 auto; min-height: 0; overflow: auto; }
+/* The feed's sticky header and sideways scroll belong to .au-scroll, not to the table's own wrapper. */
+.au-rows .table-wrap { overflow: visible; }
+.au .table td.au-time { color: var(--text1); }
+/* Fixed columns, one line per row; Action and Reason share what is left and the full text is in the row detail. */
+.au-rows .table { table-layout: fixed; min-width: 1180px; }
+.au-rows .table td { overflow: hidden; text-overflow: ellipsis; }
+.au-stop { font-weight: 500; }
+.au-new {
+  position: sticky;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  height: 24px;
+  margin: -36px auto 12px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctl);
+  background: var(--bg3);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: var(--shadow-pop);
+  cursor: pointer;
+  z-index: 3;
+}
+
+/* Row detail */
+.au-detail { gap: 12px; }
+.au-kv { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: baseline; gap: 4px 12px; margin: 0; }
+.au-kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+/* A shortened hash stays in one piece. */
+.au-kv .mono { white-space: nowrap; }
+.au-raw summary { cursor: pointer; font-size: 12px; line-height: 16px; color: var(--text1); }
+.au-json { display: block; max-height: 320px; margin-top: 6px; padding: 8px 10px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--bg2); font-size: 12px; line-height: 16px; }
+
+@media (max-width: 1100px) {
+  .au-layers { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .au-layers-title { grid-column: 1 / -1; padding-top: 8px; }
+  .au-layer:first-of-type { border-left: 0; }
+}
+@media (max-width: 640px) {
+  .au-layers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .au-layer:nth-of-type(4n + 1) { border-left: 0; }
+  .au-layer:nth-of-type(n + 5) { border-top: 1px solid var(--line); }
+  .au-layer .label { white-space: normal; }
+  .au-search { max-width: none; }
+}

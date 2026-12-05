@@ -1,0 +1,44 @@
+/* Portfolio screen. Tokens come from theme.css; classes are pf- prefixed. */
+.pf { display: flex; flex-direction: column; gap: var(--gap); }
+.pf > .panel, .pf > .pf-cols { flex: none; }
+.pf-strong { font-weight: 600; }
+.pf-errtext { overflow-wrap: anywhere; unicode-bidi: plaintext; color: var(--text1); font-size: 12px; }
+
+/* Label-over-value pairs, separated by space */
+.pf-stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 24px; }
+.pf-substats { gap: 8px 28px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.pf-stats .meter { margin-top: 4px; }
+.pf-stats .spark { display: inline-block; margin-left: 8px; vertical-align: middle; }
+.pf-note { margin: 8px 0 0; font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+
+/* Panels sit two across where they fit; perps take the full row */
+.pf-cols { display: flex; flex-wrap: wrap; gap: var(--gap); }
+.pf-cols > .panel { flex: 1 1 560px; }
+.pf-cols > .pf-wide { flex-basis: 100%; }
+.pf-venue-err { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--down-tint); }
+.pf-guard { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
+.pf-guard > span { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Distance to liquidation: a 4px track with a tick at the mandate minimum */
+.pf-liq { display: inline-flex; align-items: center; gap: 8px; width: 100%; }
+.pf-liq-track { position: relative; flex: 1; min-width: 48px; height: 4px; border-radius: var(--r-chip); background: var(--bg3); }
+.pf-liq-fill { position: absolute; inset: 0; border-radius: var(--r-chip); background: var(--text1); transform-origin: left center; transition: transform var(--t-pop) var(--ease); }
+.pf-liq-floor { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--text0); }
+
+/* Exposure: one flat colour per kind. Bars start at the left edge; with an asset net short (no data-one), short runs left of a centre line and long right */
+.pf-seg.k-spot { background: var(--cat-1); }
+.pf-seg.k-lending { background: var(--cat-2); }
+.pf-seg.k-perp { background: var(--cat-3); }
+.pf-seg.k-lp { background: var(--cat-4); }
+.pf-key { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: var(--r-chip); }
+.pf-exp-cell { width: 44%; min-width: 180px; }
+.pf-exp-axis { display: flex; justify-content: space-between; }
+.pf-exp-bar { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 8px; }
+.pf-exp-bar::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--line-strong); }
+.pf-exp-bar[data-one] { grid-template-columns: 1fr; }
+.pf-exp-bar[data-one]::after { content: none; }
+.pf-exp-bar[data-stable] .pf-seg { opacity: 0.5; }
+.pf-exp-half { display: flex; gap: 1px; min-width: 0; }
+.pf-exp-half.neg { flex-direction: row-reverse; }
+.pf-exp-half .pf-seg { height: 100%; min-width: 0; transition: width var(--t-pop) var(--ease); }
+.pf-exp-net { position: absolute; top: -3px; bottom: -3px; z-index: 1; width: 2px; margin-left: -1px; background: var(--text0); }

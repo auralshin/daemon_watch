@@ -1,0 +1,6 @@
+/* Trade analytics tables (Audit and Portfolio). Tokens only; classes are an- prefixed. */
+.an-venue { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+.table td.an-strong { font-weight: 600; }
+.an-latest { border-top: 1px solid var(--line); }
+/* Takes the leftover width and cuts a long action; the full text is in the title. */
+.an-detail { width: 100%; min-width: 180px; max-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text1); }
