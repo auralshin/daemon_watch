@@ -1,0 +1,12 @@
+{
+  "name": "mandate-venue-__VENUE_ID__",
+  "version": "0.1.0",
+  "description": "__VENUE_LABEL__: a perp venue for Mandate",
+  "type": "module",
+  "exports": "./index.ts",
+  "files": ["index.ts"],
+  "keywords": ["mandate-venue", "perp"],
+  "scripts": { "test": "node --test" },
+  "peerDependencies": { "mandate-harness": "*" },
+  "peerDependenciesMeta": { "mandate-harness": { "optional": true } }
+}

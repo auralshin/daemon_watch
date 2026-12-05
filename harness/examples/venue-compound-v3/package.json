@@ -1,0 +1,11 @@
+{
+  "name": "mandate-venue-compound-v3",
+  "version": "0.1.0",
+  "description": "Compound v3 (Comet USDC market, Ethereum mainnet) lending venue for Mandate",
+  "type": "module",
+  "exports": "./index.ts",
+  "files": ["index.ts"],
+  "keywords": ["mandate-venue", "lending", "compound"],
+  "peerDependencies": { "mandate-harness": "*", "viem": "^2.57.0" },
+  "peerDependenciesMeta": { "mandate-harness": { "optional": true }, "viem": { "optional": true } }
+}
