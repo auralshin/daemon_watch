@@ -1,0 +1,52 @@
+{
+  "name": "mandate-harness",
+  "version": "0.1.0",
+  "description": "A trading agent in your terminal that can never act outside the mandate you signed. Bring your own model and venue keys; add venues as plugins.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "mandate": "dist/cli/main.js"
+  },
+  "exports": {
+    ".": { "types": "./dist/cli/lib.d.ts", "default": "./dist/cli/lib.js" },
+    "./sdk": { "types": "./dist/sdk/index.d.ts", "default": "./dist/sdk/index.js" },
+    "./sdk/loader": { "types": "./dist/sdk/loader.d.ts", "default": "./dist/sdk/loader.js" },
+    "./sdk/testing": { "types": "./dist/sdk/testing/conformance.d.ts", "default": "./dist/sdk/testing/conformance.js" },
+    "./sdk/testing/fakes": { "types": "./dist/sdk/testing/fakes.d.ts", "default": "./dist/sdk/testing/fakes.js" },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "abi",
+    "web/dist",
+    "templates",
+    "mandate.json",
+    "deployments"
+  ],
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "prepack": "node scripts/build.ts",
+    "start": "node --env-file-if-exists=.env src/server.ts",
+    "dev": "node --watch --env-file-if-exists=.env src/server.ts",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "fork-setup": "node --env-file-if-exists=.env scripts/fork-setup.ts",
+    "mcp": "node --env-file-if-exists=.env src/mcp-stdio.ts",
+    "abi": "node scripts/export-abi.ts",
+    "mandate-hash": "node scripts/mandate-hash.ts",
+    "demo": "node scripts/demo.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.8.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "openai": "7.57.0",
+    "viem": "2.57.19",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}
