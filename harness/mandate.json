@@ -1,0 +1,47 @@
+{
+  "mandate_id": "m-2026-0412",
+  "version": 8,
+  "agent_id": "yield-agent-03",
+  "ens_name": "yield-agent-03.harness.eth",
+  "approved_by": ["risk-lead", "cio"],
+  "expires": "2027-01-31T00:00:00Z",
+  "portfolio": {
+    "max_drawdown_24h_pct": 2,
+    "max_gross_exposure_usd": 150000,
+    "max_daily_turnover_usd": 500000,
+    "auto_approve_below_usd": 4000,
+    "max_actions_per_minute": 20
+  },
+  "venues": {
+    "uniswap-v4": {
+      "pairs": [["USDC", "WETH"]],
+      "max_trade_usd": 5000,
+      "max_slippage_bps": 30,
+      "max_price_deviation_vs_oracle_bps": 50
+    },
+    "aave-v3": {
+      "supply": ["WETH", "USDC"],
+      "borrow": ["USDC"],
+      "min_health_factor": 1.6,
+      "max_borrow_usd": 20000,
+      "max_trade_usd": 10000
+    },
+    "aave-v4": {
+      "supply": ["WETH", "USDC"],
+      "borrow": ["USDC"],
+      "min_health_factor": 1.6,
+      "max_borrow_usd": 20000,
+      "max_trade_usd": 10000
+    },
+    "hyperliquid": {
+      "markets": ["ETH", "BTC"],
+      "max_leverage": 3,
+      "max_notional_usd": 10000,
+      "price_band_bps": 50,
+      "max_slippage_bps": 30,
+      "min_liquidation_distance_pct": 15,
+      "max_open_orders": 10,
+      "max_book_depth_share": 0.1
+    }
+  }
+}
