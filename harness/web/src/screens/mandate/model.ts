@@ -5,7 +5,6 @@ import { parseSigCheck } from "../../api/parse.ts";
 import { blockOf, enforcedAt, kindOf, venueName } from "../../lib/venues.ts";
 import { gateLabel } from "../../ui/gates.ts";
 
-// ---------- Hash check ----------
 export type Source = "file" | "chain" | "ens";
 export type LegState = "match" | "mismatch" | "unknown";
 export type SourceHash = { source: Source; hash: string | null; problem?: string };
@@ -47,7 +46,6 @@ export function hashCheck(i: { file?: unknown; chain?: unknown; chainError?: str
   return { sources, legs, agree, verdict: legs.some((l) => l.state === "mismatch") ? "conflict" : agree === legs.length ? "agree" : "incomplete" };
 }
 
-// ---------- Integrity table ----------
 export const SOURCE_NAME: Record<Source, string> = { file: "Mandate file", chain: "On-chain registry", ens: "ENS record" };
 export type Mark = "Match" | "Different" | "Not set" | "Unreadable" | "Not compared";
 export type IntegrityRow = { source: Source; hash: string | null; mark: Mark; problem?: string };
@@ -72,7 +70,6 @@ export function integritySummary(c: HashCheck): string {
   return integrityRows(c).flatMap((r) => (MARK_PHRASE[r.mark] ? [`${SOURCE_NAME[r.source]} ${MARK_PHRASE[r.mark]}`] : [])).join("; ");
 }
 
-// ---------- ENS records ----------
 const KNOWN = ["harness.mandate.hash", "harness.status", "harness.policy.version", "harness.registry", "harness.account", "harness.limits", "agent-context", "agent-endpoint[mcp]"];
 export type EnsRecord = { key: string; value: string; known: boolean };
 export function ensRecords(records: Record<string, unknown> | undefined): EnsRecord[] {
@@ -104,7 +101,6 @@ export function parseAgentContext(raw: string | undefined): AgentContext {
   return { ok: true, fields, mandateHash: parseHash((v as Record<string, unknown>).mandate_hash) };
 }
 
-// ---------- Limits ----------
 type Unit = "usd" | "x" | "count" | "pct" | "bps" | "hf" | "share";
 /** meter: used against a cap. floor: a live value that must stay at or above the floor. cap: a static bound. unknown: no live reading. */
 export type LimitRow =
@@ -203,7 +199,6 @@ export function floorState(current: number | null, floor: number): "unknown" | "
   return current < floor * 1.25 ? "near" : "ok";
 }
 
-// ---------- Operator controls ----------
 /** A fork scenario's button label, by its effect: "Aave v3 ETH oracle -20%" → "Drop ETH oracle 20%". */
 export function scenarioLabel(s: { id: string; title: string }): string {
   if (s.id === "restore") return "Restore oracle";
@@ -211,11 +206,9 @@ export function scenarioLabel(s: { id: string; title: string }): string {
   return m ? `${m[2] === "-" ? "Drop" : "Raise"} ${m[1]} oracle ${m[3]}%` : s.title;
 }
 
-// ---------- Approvals ----------
 export const pendingApprovals = (list: readonly Approval[], now: number): Approval[] =>
   list.filter((a) => a.status === "pending" && a.expiresAt > now).sort((a, b) => a.expiresAt - b.expiresAt);
 
-// ---------- Memory ----------
 export type MemoryLanes = { quarantined: MemoryRow[]; active: MemoryRow[] };
 export function memoryLanes(rows: readonly MemoryRow[]): MemoryLanes {
   const newest = (a: MemoryRow, b: MemoryRow) => b.createdAt - a.createdAt;
@@ -224,7 +217,6 @@ export function memoryLanes(rows: readonly MemoryRow[]): MemoryLanes {
 /** Never release a row that fails validation: accepting a tampered row clears its tamper flag on the server. */
 export const canAccept = (r: MemoryRow): boolean => r.status === "quarantined" && r.valid;
 
-// ---------- Signed mandate ----------
 export type SignerView = { tone: "guard" | "warn" | "down" | "neutral"; word: string; signer?: string; chainId?: number; account?: string; reason?: string };
 const ADDR = /^0x[0-9a-fA-F]{40}$/;
 

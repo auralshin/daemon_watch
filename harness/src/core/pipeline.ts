@@ -21,7 +21,6 @@ export type FeedRecord = {
   detail?: unknown;
 };
 
-// ---------- gate 1: schema ----------
 // Length caps run before any regex, so untrusted input cannot make a pattern slow.
 const sym = z.string().max(10).regex(/^[A-Z0-9]{2,10}$/, "ASCII ticker such as USDC");
 const amount = z.string().max(40).regex(/^\d{1,30}(\.\d{1,18})?$/, 'decimal string such as "1500"');
@@ -119,7 +118,6 @@ async function reduces(adapter: VenueAdapter, a: Action): Promise<boolean> {
   }
 }
 
-// ---------- gate 2: velocity classes ----------
 type RateClass = "take" | "quote" | "reduce";
 function rateClass(kind: VenueKind, a: Action, riskReducing: boolean): RateClass {
   if (riskReducing) return "reduce";

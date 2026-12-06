@@ -1,5 +1,4 @@
 // Shared contracts between the gate pipeline, venue adapters, the simulator, the agent and the UI API.
-// Every module depends on this file, so change it only with all owners in mind.
 import type { Mandate } from "./mandate.ts";
 
 /** An installed venue's id, such as "aave-v3". Plugins add venues, so it is any string matching VENUE_ID. */

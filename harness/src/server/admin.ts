@@ -59,7 +59,6 @@ export async function refreshOracles() {
   return { hashes };
 }
 
-// ---------- Aave v3 oracle shocks (anvil fork only) ----------
 const aaveAbi = parseAbi([
   "function ADDRESSES_PROVIDER() view returns (address)",
   "function getPriceOracle() view returns (address)",

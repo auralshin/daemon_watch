@@ -12,7 +12,7 @@ export type MarketMakerParams = {
   minHalfSpreadBps: number;
   requoteBps: number;
 };
-// gamma and kappa are in units where mid = 1 and inventory is in lots (sim.md section 5 calibration).
+// gamma and kappa are in units where mid = 1 and inventory is in lots.
 const defaults: MarketMakerParams = {
   gamma: 5,
   kappa: 3000,

@@ -56,7 +56,6 @@ export function logReturns(cs: readonly number[]): number[] {
   return cs.slice(1).map((c, i) => Math.log(c / cs[i]));
 }
 
-// ---------- portfolio reads (assumed SimPosition conventions, see the C2 handback) ----------
 
 /** The venue the run trades for a kind; a portfolio view without venueOf means the built-in venues. */
 export const venueFor = (pf: PortfolioView, kind: VenueKind): VenueId => pf.venueOf?.(kind) ?? DEFAULT_SIM_VENUES[kind];
@@ -94,7 +93,6 @@ export function lpPositions(pf: PortfolioView): LpPosition[] {
   });
 }
 
-// ---------- formatters ----------
 
 /** Rounded down so a sell or supply never exceeds the balance. */
 function amount(x: number, decimals = TOKEN_DECIMALS): string | undefined {
@@ -114,7 +112,6 @@ function perpPx(x: number, market: string, mode: "down" | "up"): string | undefi
   return Number.isFinite(x) && x > 0 ? roundPrice(x, szDecimals(market), mode) : undefined;
 }
 
-// ---------- action builders ----------
 
 type R<T> = T & { rationale?: string };
 

@@ -1,4 +1,4 @@
-/* Mandate: tokens and shell (docs/design/UI-REDESIGN.md). Colour only carries meaning. */
+/* Tokens and shell. Colour only carries meaning. */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;

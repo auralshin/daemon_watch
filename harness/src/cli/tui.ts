@@ -48,7 +48,6 @@ export async function runTui(d: TuiDeps): Promise<void> {
   let done!: () => void;
   const finished = new Promise<void>((r) => (done = r));
 
-  // ---------- output ----------
   let spin: ReturnType<typeof setInterval> | undefined;
   let spinLabel = "";
   const clearSpin = () => spin && output.write("\r\x1b[2K");
@@ -87,7 +86,6 @@ export async function runTui(d: TuiDeps): Promise<void> {
     rl.prompt();
   }
 
-  // ---------- a turn ----------
   function render(e: SessionEvent) {
     if (e.type === "start" || e.type === "held") return;
     if (e.type === "text") out(termSafe(e.text).split("\n").map((l) => `  ${l}`).join("\n"));
@@ -132,7 +130,6 @@ export async function runTui(d: TuiDeps): Promise<void> {
     }
   }
 
-  // ---------- slash commands ----------
   // Closing hands the terminal to a raw-mode prompt; readline's own close listener must still run to detach it.
   let reopening = false;
   async function withRlClosed<T>(fn: () => Promise<T>): Promise<T> {
@@ -308,7 +305,6 @@ export async function runTui(d: TuiDeps): Promise<void> {
     },
   };
 
-  // ---------- input ----------
   async function onLine(line: string) {
     if (running) return out(c.gray("  a turn is running; Esc stops it"));
     if (busy) return;
@@ -359,7 +355,6 @@ export async function runTui(d: TuiDeps): Promise<void> {
     }
   });
 
-  // ---------- start ----------
   const ext = host.extensions.map((f) => termSafe(f.startsWith(d.paths.home) ? relative(d.paths.home, f) : f));
   panel(`mandate ${d.version}`, [
     `${c.bold("trading agent")} that can only act inside the mandate you signed`,

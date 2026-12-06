@@ -12,7 +12,6 @@ import { setPrefs, usePrefs } from "./lib/prefs.ts";
 import { SCREENS, navigate, useRoute, type ScreenId } from "./lib/router.ts";
 import { AdminPromptHost, Button, Dialog, Flash, HoldToArm, Icon, KillSwitchDialog, Kbd, Pill, Skeleton, ToastHost, type IconName } from "./ui/index.ts";
 
-// Each screen owner replaces the default export of screens/<id>/index.tsx.
 const SCREEN_VIEWS: Record<ScreenId, ComponentType> = {
   terminal: lazy(() => import("./screens/terminal/index.tsx")),
   portfolio: lazy(() => import("./screens/portfolio/index.tsx")),
@@ -34,7 +33,6 @@ export default function App() {
   const [visited, setVisited] = useState<ReadonlySet<ScreenId>>(() => new Set([route.screen]));
   if (!visited.has(route.screen)) setVisited(new Set(visited).add(route.screen));
 
-  // Market data follows the venue's environment (critique C20).
   const hlNet = marketNetwork(state?.env.hyperliquid, state ? venueNetwork(state) : undefined);
   useEffect(() => setHlNetwork(hlNet), [hlNet]);
 
@@ -59,7 +57,7 @@ export default function App() {
   return (
     <div className="shell" data-paused={paused || undefined}>
       <div className="brand">
-        <span className="wordmark">Mandate</span>
+        <span className="wordmark">Daemon Watch</span>
       </div>
       <nav className="topnav" aria-label="Screens">
         {SCREENS.map((s) => (
@@ -131,8 +129,11 @@ function Tools({ state, stateError, paused, onKill, onPalette, onKeys, onAbout }
                 Hyperliquid live · real funds
               </Pill>
             ) : (
-              <span className="tools-env" title={`EVM fork, chain id ${state.chainId} · Hyperliquid ${hlLive ? "testnet" : "paper trading"}`}>
-                Fork {state.chainId} · Hyperliquid {hlLive ? "testnet" : "paper"}
+              <span
+                className="tools-env"
+                title={`${state.env.evm === "off" ? "Paper mode (no EVM chain)" : `EVM ${state.env.evm}, chain id ${state.chainId}`} · Hyperliquid ${hlLive ? "testnet" : "paper trading"}`}
+              >
+                {state.env.evm === "off" ? "Paper" : `${state.env.evm === "live" ? "Live" : "Fork"} ${state.chainId}`} · Hyperliquid {hlLive ? "testnet" : "paper"}
               </span>
             )}
             {state.dryRun && (
@@ -230,11 +231,11 @@ function StatusBar({ state }: { state: AppState | null }) {
         {stream.lastEventAt && <span className="hide-sm">· last event {fmtSince(now, stream.lastEventAt)} ago</span>}
       </span>
       {m && (
-        <span className="seg" title={`mandate ${m.mandate_id} · ${m.mandateHash}${state?.ens?.name ? ` · ${state.ens.name}` : ""} · the local mandate file compared with the on-chain hash`}>
-          <span className={`dot ${inSync ? "guard" : "down"}`} />
+        <span className="seg" title={`mandate ${m.mandate_id} · ${m.mandateHash}${state?.ens?.name ? ` · ${state.ens.name}` : ""}${state?.env.evm === "off" ? " · paper mode (no chain)" : " · the local mandate file compared with the on-chain hash"}`}>
+          <span className={`dot ${state?.env.evm === "off" ? "dim" : inSync ? "guard" : "down"}`} />
           Mandate v{m.version}
           <span className="hide-sm mono">{fmtHash(m.mandateHash)}</span>
-          <span className={inSync ? undefined : "down"}>{inSync ? "matches on-chain" : "does not match on-chain"}</span>
+          {state?.env.evm === "off" ? <span className="dim">paper mode</span> : <span className={inSync ? undefined : "down"}>{inSync ? "matches on-chain" : "does not match on-chain"}</span>}
         </span>
       )}
       <span className="grow" />
@@ -333,7 +334,7 @@ function AboutDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
     <Dialog open={open} onClose={onClose} title="About" width={480}>
       <div className="col">
         <p>
-          <b>Mandate</b> lets an autonomous agent trade only inside a human-signed mandate: every action passes eight checks in code and an on-chain hook.
+          <b>Daemon Watch</b> lets an autonomous agent trade only inside a human-signed mandate: every action passes eight checks in code and an on-chain hook.
         </p>
         <p className="muted t-12">Market data: Hyperliquid public API (mainnet). Execution: an Ethereum mainnet fork (chain 31337) and Hyperliquid paper trading.</p>
         <p className="muted t-12">

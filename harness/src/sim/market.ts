@@ -73,7 +73,6 @@ export class Market implements MarketView {
     this.frozen = undefined;
   }
 
-  // ---------- MarketView ----------
   now(): number {
     return this.clock.now();
   }
@@ -97,7 +96,6 @@ export class Market implements MarketView {
     return market === this.market ? this.halfSpread * this.overlay().spreadMult : Number.NaN;
   }
 
-  // ---------- venue helpers ----------
   /** True USD value of one unit of an asset, for marking. */
   price(asset: string): number {
     if (isStable(asset)) return this.overlay().usdcPx;

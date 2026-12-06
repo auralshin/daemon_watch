@@ -19,7 +19,6 @@ import type { ActorContext, GateOutcome, LendingAction, Position, VenueAdapter, 
 import { healthFactor, maxAdditionalBorrowUsd, maxWithdrawUsd } from "../core/lending-math.ts";
 import { shownSymbol } from "./tokens.ts";
 
-// ---------- ABIs ----------
 export const erc20Abi = parseAbi([
   "function approve(address spender, uint256 amount) returns (bool)",
   "function allowance(address owner, address spender) view returns (uint256)",
@@ -109,7 +108,6 @@ export const aaveErrorsAbi = parseAbi([
   "error NotAllowed()",
 ]);
 
-// ---------- driver contract ----------
 export type LendingDeps = {
   publicClient: PublicClient;
   sessionWallet: WalletClient;
@@ -167,7 +165,6 @@ export type LendingDriver = {
   eventAmount(logs: readonly Log[], type: Exclude<LendingType, "collateral">, asset: Address): Promise<bigint | undefined>;
 };
 
-// ---------- helpers ----------
 const TYPES = ["supply", "withdraw", "borrow", "repay", "collateral"] as const;
 const HF_HAIRCUT = 1e-4; // headroom for HF limits: protocol rounding and interest accrued between gates 4 and 6
 
@@ -238,7 +235,6 @@ const missingMethod = (e: unknown) =>
 type Call = { to: Address; data: Hex };
 type Payload = { calls: Call[]; asset: Address; decimals: number; amount: bigint; max: boolean; simHfWad?: bigint };
 
-// ---------- the shared adapter ----------
 export function createLendingAdapter(driver: LendingDriver, deps: LendingDeps): VenueAdapter<LendingAction> {
   const pc = deps.publicClient;
   const me = deps.account;

@@ -62,7 +62,6 @@ function parseArgs(id: string, name: string, args: string): ToolCall {
   }
 }
 
-// ---------- Anthropic Messages API ----------
 // Server-side refusal fallback is accepted only on these models; Haiku returns a 400 for a fallback list.
 const FALLBACK_MODELS = new Set(["claude-opus-5-5", "claude-sonnet-5-5", "claude-opus-5", "claude-fable-5-1", "claude-fable-5-2"]);
 
@@ -106,7 +105,6 @@ function anthropicSession(init: SessionInit, creds: Credentials): ModelSession {
   };
 }
 
-// ---------- OpenAI Responses API (GPT-5.5+ / 6.x need it for tool calls) ----------
 type ReplayItem = OpenAI.Responses.ResponseOutputMessage | OpenAI.Responses.ResponseFunctionToolCall | OpenAI.Responses.ResponseReasoningItem;
 
 export function parseResponses(res: OpenAI.Responses.Response): Turn {
@@ -146,7 +144,6 @@ function openaiSession(init: SessionInit, creds: Credentials): ModelSession {
   };
 }
 
-// ---------- open models over Chat Completions (vLLM, Ollama, OpenRouter, Together) ----------
 function ossSession(init: SessionInit, creds: Credentials): ModelSession {
   const baseURL = creds.baseURL ?? env.OSS_BASE_URL;
   const client = new OpenAI({ apiKey: creds.apiKey ?? env.OSS_API_KEY ?? "not-needed", baseURL, ...LIMITS });
@@ -184,7 +181,6 @@ function ossSession(init: SessionInit, creds: Credentials): ModelSession {
   };
 }
 
-// ---------- tool calls written as text ----------
 const CALL_MARKUP = /\[TOOL_CALLS\]|to=functions\.|<\|(?:channel|call|python_tag|tool_call)\|>|<tool_call>|<function[=>]/;
 
 /** A reply that writes a tool call as text would otherwise end the run as if it were the answer. */

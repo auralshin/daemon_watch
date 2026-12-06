@@ -19,7 +19,6 @@ export const isStable = (asset: string) => STABLE.has(asset);
 
 export const venueOf = (pf: Portfolio | null, id: VenueId): VenueSnapshot | undefined => pf?.venues.find((v) => v.venue === id);
 
-// ---------- Spot ----------
 export type SpotRow = { symbol: string; qty: string | null; usd: number; navShare: number | null };
 export function parseSpot(s: VenueSnapshot, navUsd: number): SpotRow[] {
   return s.positions
@@ -28,7 +27,6 @@ export function parseSpot(s: VenueSnapshot, navUsd: number): SpotRow[] {
     .sort((a, b) => b.usd - a.usd);
 }
 
-// ---------- Lending ----------
 export type LendingLeg = { symbol: string; amount: string | null; usd: number; priceUsd: number | null; collateral: boolean | null };
 export type LendingView = {
   supplies: LendingLeg[];
@@ -63,7 +61,6 @@ export function parseLending(s: VenueSnapshot): LendingView {
   };
 }
 
-// ---------- Perps ----------
 export type PerpRow = {
   market: string;
   side: "long" | "short";
@@ -113,7 +110,6 @@ export function parsePerps(s: VenueSnapshot): PerpRow[] {
     .sort((a, b) => b.notionalUsd - a.notionalUsd);
 }
 
-// ---------- Exposure ----------
 export type ExpKind = "spot" | "lending" | "perp" | "lp";
 export const EXP_KINDS: readonly ExpKind[] = ["spot", "lending", "perp", "lp"];
 export type ExpSeg = { kind: ExpKind; usd: number; /** percent of one half of the bar */ width: number };
@@ -142,7 +138,6 @@ export function exposureBars(rows: readonly ExposureRow[]): ExpBar[] {
 /** The short half is drawn only when some asset is net short; otherwise the bars start at the left edge. */
 export const twoSided = (bars: readonly ExpBar[]): boolean => bars.some((b) => b.netUsd < 0);
 
-// ---------- KPIs and risk ----------
 export type Kpis = { netDirectionalUsd: number; netPctNav: number | null; grossLeverage: number | null; venuesUp: number; venuesTotal: number; partial: VenueSnapshot[] };
 export function kpis(pf: Portfolio): Kpis {
   const netDirectionalUsd = pf.exposure.filter((r) => !isStable(r.asset)).reduce((t, r) => t + r.netUsd, 0);
@@ -201,7 +196,6 @@ export function floorTone(value: number | null, floor: number | null): "up" | "w
   return value < floor * 1.25 ? "warn" : "up";
 }
 
-// ---------- NAV samples (no history endpoint yet) ----------
 export type NavPoint = { t: number; v: number };
 /** Appends a complete portfolio's NAV, deduped and ordered by `asOf`; a partial NAV would read as a loss. */
 export function pushSample(buf: readonly NavPoint[], pf: Pick<Portfolio, "asOf" | "navUsd" | "venues">, cap = 720): readonly NavPoint[] {

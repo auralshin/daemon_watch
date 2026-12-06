@@ -21,7 +21,6 @@ export const short = (h: string) => (h.length > 14 ? `${h.slice(0, 6)}…${h.sli
 const usdFmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
 export const usd = (n: number | null | undefined) => (n === null || n === undefined || !Number.isFinite(n) ? "—" : usdFmt.format(n));
 
-// ---------- gates ----------
 /** Eight cells for gates 1-8: ● passed, ✕ failed, ◐ held for a human, ○ not reached. */
 export function gateStrip(r: PipelineResult | undefined, c: Colors): string {
   let out = "";
@@ -84,7 +83,6 @@ export function toolLines(e: { name: string; isError: boolean; output: string; r
   return [`  ${c.gray("▸")} ${name} ${c.red("✕")} ${c.gray(termSafe(e.output).replace(/\s+/g, " ").slice(0, 140))}`];
 }
 
-// ---------- layout ----------
 /** Cuts to n visible characters, keeping colour codes intact and closing them. */
 export function clip(s: string, n: number): string {
   if (width(s) <= n) return s;

@@ -1,5 +1,4 @@
-// HTTP API shapes (BUILD-PLAN section 7). Shared contracts come from the harness through the @harness alias
-// (type-only); shapes whose source files are still being written are mirrored here and listed for E1.
+// HTTP API shapes. Shared contracts come from the harness through the @harness alias (type-only).
 import type { Mandate, MandateSigCheck } from "@harness/core/mandate.ts";
 import type { Action, ActionType, Env, Gate, PipelineResult, PipelineStatus, Portfolio, VenueId, VenueKind, VenueSnapshot, ExposureRow, Position } from "@harness/core/types.ts";
 import type { Metrics, PaperConfig, RunConfig, RunResult, ScenarioId, ScenarioInfo, SimTrade, StrategyInfo } from "@harness/sim/types.ts";
@@ -55,7 +54,7 @@ export type HlNetwork = "mainnet" | "testnet";
 export type AppState = {
   chainId: number;
   /** The network the Hyperliquid venue trades on; lib/hl-core.ts marketNetwork turns it into the market data network. */
-  env: { evm: "fork"; hyperliquid: "paper" | "live"; hyperliquidNetwork?: HlNetwork };
+  env: { evm: "off" | "paper" | "fork" | "live"; hyperliquid: "paper" | "live"; hyperliquidNetwork?: HlNetwork };
   hyperliquidNetwork?: HlNetwork;
   /** Out-of-band approval channels the server notifies (notify/notify.ts `Notifier.channels`). */
   notify?: { channels: Channel[] };

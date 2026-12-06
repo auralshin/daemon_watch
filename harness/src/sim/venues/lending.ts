@@ -20,7 +20,7 @@ function rates(u: number, opt: number, s1: number, s2: number, rf: number): { bo
 }
 
 // Live-like parameters. v3: Ethereum Core market values from memory, not read on-chain.
-// v4: Main Spoke collateral factors and max bonus read on-chain (docs/research/aave-v4.md); rates assumed.
+// v4: Main Spoke collateral factors and max bonus read on-chain; rates assumed.
 export const RESERVES: Record<Version, Record<string, Reserve>> = {
   "aave-v3": {
     WETH: { ltvBps: 8050, factorBps: 8300, bonusBps: 10500, borrowable: true, ...rates(0.8, 0.9, 0.027, 0.8, 0.15) },

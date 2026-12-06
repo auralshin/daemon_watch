@@ -229,7 +229,7 @@ export function onCandle(coin: string, interval: CandleInterval, cb: (c: HlCandl
   };
 }
 
-/** Switches mainnet/testnet: drops state and reconnects. The UI follows the venue's environment (critique C20). */
+/** Switches mainnet/testnet: drops state and reconnects. */
 export function setHlNetwork(n: HlNetwork) {
   if (n === network) return;
   network = n;
@@ -273,7 +273,7 @@ export function useL2Book(coin: string | null, opts: { nSigFigs?: 2 | 3 | 4 | 5;
   return useSyncExternalStore(subscribeStore, () => (coin ? getBook(coin) : null));
 }
 
-/** Last 40 trades, newest first. Side "B" means the buyer was the aggressor (unverified, see ui.md). */
+/** Last 40 trades, newest first. Side "B" means the buyer was the aggressor. */
 export function useTrades(coin: string | null): WsTrade[] {
   useEffect(() => (coin ? subscribe({ type: "trades", coin }) : undefined), [coin]);
   return useSyncExternalStore(subscribeStore, () => (coin ? getTrades(coin) : EMPTY));

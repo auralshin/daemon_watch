@@ -48,14 +48,12 @@ export type Host = {
   notifier?: Notifier;
 };
 
-// ---------- extensions ----------
 /** Built-ins first, with Hyperliquid's nonce and paper account in the home data dir (the package dir may not be writable). */
 export async function loadSet(p: Paths): Promise<{ set: PluginSet; extensions: string[] }> {
   const hl = hyperliquidPlugin({ noncePath: join(p.data, "hl-nonce"), paperStatePath: join(p.data, "hl-paper.json") });
   return loadHomeExtensions(p.home, { builtins: BUILTIN_VENUES.map((v) => (v.id === "hyperliquid" ? hl : v)) });
 }
 
-// ---------- chain ----------
 function serialQueue() {
   let queue: Promise<unknown> = Promise.resolve();
   return <T>(fn: () => Promise<T>): Promise<T> => {

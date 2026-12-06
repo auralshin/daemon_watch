@@ -38,7 +38,6 @@ const looseAuth = config.home && authModeWarning(config.home);
 if (looseAuth) warnings.push(looseAuth);
 if (chainOn) await checkRpcChain(publicClient, d.chainId, config.rpcUrl, config.env === "live", warnings);
 
-// ---------- wiring ----------
 // Its own approvals file: one live store per file, and the CLI may run on this home at the same time.
 const approvals = new ApprovalStore(wallClock.now, { ...(chainOn ? { chainId: d.chainId, account: d.account } : {}), mandateHash: config.mandateHash, policyVersion: m.version }, config.stateDir && join(config.stateDir, "approvals-serve.jsonl"));
 // Plugins get the session key's clients only, never the human owner's wallet.
@@ -54,7 +53,7 @@ const adapters = startVenues(config.plugins.set, {
   paused: isPaused,
 }, warnings);
 for (const id of config.enabled) if (!config.plugins.set.venues.some((v) => v.id === id)) warnings.push(`venue ${id} is enabled but not installed`);
-// One snapshot round per 5 s tick at most (Hyperliquid info weight, C22); executes invalidate it.
+// One snapshot round per 5 s tick at most (Hyperliquid info weight); executes invalidate it.
 const portfolio = createPortfolio({ adapters, mandate: m, clock: wallClock, ttlMs: 5000, dataDir: config.stateDir });
 const known = [d.account, d.registry, d.hook, d.router, d.aaveV3Pool, d.aaveV4Spoke, d.usdc, d.weth, d.wbtc].map((a) => a.toLowerCase());
 const memory = new MemoryStore(config.memoryFile, () => ({ ...catalogueFromMandate(m), addresses: new Set(known) }));
@@ -183,7 +182,6 @@ setInterval(() => {
   syncPaused().catch((e: Error) => console.error("[pause] could not read the on-chain switch, off-chain venues stay paused:", e.message));
 }, 5000).unref();
 
-// ---------- agent and sim runs ----------
 const runs = createRuns({
   pipeline, memory, approvals, context, portfolio: portfolio.get, venues: installedKinds, notify: notifier?.send, broadcast: sse.broadcast,
 });

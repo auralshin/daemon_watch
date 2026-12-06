@@ -123,7 +123,6 @@ export function loadMandate(file: URL | string, limitsFor: LimitsFor = builtinLi
   return { mandate, bytes, hash: keccak256(bytes) };
 }
 
-// ---------- owner signature (EIP-712) ----------
 // The signature cannot live inside the hashed file, so it sits next to it.
 export const MANDATE_SIG_FILE = "mandate.sig.json";
 /** In each state dir: the highest signed version accepted there. */

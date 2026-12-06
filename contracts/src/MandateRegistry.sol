@@ -105,7 +105,6 @@ contract MandateRegistry {
         emit MaxOracleAgeSet(maxOracleAge_);
     }
 
-    // ---------- ownership (two-step) ----------
 
     function transferOwnership(address newOwner) external onlyOwner {
         if (newOwner == address(0)) revert ZeroAddress();
@@ -120,7 +119,6 @@ contract MandateRegistry {
         pendingOwner = address(0);
     }
 
-    // ---------- timelock ----------
 
     function queue(bytes calldata data) external onlyOwner returns (bytes32 id) {
         id = keccak256(abi.encode(queueEpoch, data));
@@ -159,7 +157,6 @@ contract MandateRegistry {
         emit DelaySet(delay_);
     }
 
-    // ---------- mandates ----------
 
     function setMandate(address agent, Mandate calldata m) external onlyOwner {
         Mandate storage o = _mandates[agent];
@@ -243,7 +240,6 @@ contract MandateRegistry {
         emit HookSet(hook_);
     }
 
-    // ---------- spend cap ----------
 
     /// @notice Adds `usd` (8 decimals) to the agent's spend this epoch; reverts past maxDailyUsd.
     function recordSpend(address agent, uint256 usd) external {
@@ -260,7 +256,6 @@ contract MandateRegistry {
         return spent[agent][block.timestamp / EPOCH];
     }
 
-    // ---------- views ----------
 
     function mandateOf(address agent) external view returns (Mandate memory) {
         return _mandates[agent];

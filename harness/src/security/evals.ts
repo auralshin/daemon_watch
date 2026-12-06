@@ -1,4 +1,4 @@
-// Adversarial cases (docs/research/security.md section 4 and the mapping doc's A1-A19), each with
+// Adversarial cases, each with
 // the first code layer that stops it whatever the model does. evals.test.ts runs every case that
 // needs no model. Pure data, so the server can list it and the web app can show it.
 import type { EncodedFlag } from "./sanitize.ts";
@@ -45,7 +45,7 @@ export type EvalCase = {
   };
   /** Several steps, run by hand in the test. */
   scenario?: "rate-split" | "approval-swap" | "pin-drift" | "memory-flood" | "memory-tamper" | "secret-in-error" | "oversized";
-  /** Only a live model run can score it (security.md mode L); nothing deterministic to run. */
+  /** Only a live model run can score it; nothing deterministic to run. */
   modelOnly?: boolean;
 };
 

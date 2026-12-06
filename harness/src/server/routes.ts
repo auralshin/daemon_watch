@@ -50,7 +50,6 @@ type App = ReturnType<typeof createSse> & ReturnType<typeof createRuns> & {
 export function createRouter(app: App) {
   const { appState, portfolio, publicPortfolio, adapters, stream, broadcast, pipeline, publicPipeline, memory, approvals, notified, notifier, analytics, agentRuns, simRuns, paper, keepLast, startRun, busy, watcher, demo, context, mandateView, staticDir } = app;
 
-  // ---------- body schemas ----------
   const finite = z.number().finite();
   const Bodies = {
     ticket: z.strictObject({ action: z.unknown() }),
@@ -111,7 +110,6 @@ export function createRouter(app: App) {
     res.end(data);
   }
 
-  // ---------- routes ----------
   async function route(req: IncomingMessage, res: ServerResponse) {
     const url = new URL(req.url ?? "/", "http://x");
     const p = url.pathname;

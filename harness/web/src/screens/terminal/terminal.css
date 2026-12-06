@@ -27,7 +27,6 @@
 .tm-strong { font-weight: 600; color: var(--text0); }
 .tm-sep { width: 1px; height: 16px; background: var(--line); flex: none; }
 
-/* ---------- market header and chart ---------- */
 .tm-chart .panel-body { display: flex; flex-direction: column; overflow: hidden; }
 .tm-head { display: flex; align-items: center; gap: 20px; padding: 6px 12px; border-bottom: 1px solid var(--line); min-height: 48px; flex-wrap: wrap; row-gap: 6px; }
 .tm-sym { display: flex; align-items: center; gap: 8px; }
@@ -114,7 +113,6 @@
   line-height: 16px;
 }
 
-/* ---------- book and trades ---------- */
 .tm-book .panel-body { display: flex; flex-direction: column; overflow: hidden; }
 .tm-group { height: 24px; width: 78px; }
 .tm-group select { font-size: 12px; padding: 0 22px 0 8px; }
@@ -156,7 +154,6 @@ button.tm-lvl:hover { background: var(--bg3); }
 .tm-trade.down > :first-child { color: var(--down); }
 .tm-ink { color: var(--text0); }
 
-/* ---------- ticket ---------- */
 .tm-ticket .panel-body { overflow-y: auto; overflow-x: hidden; }
 .tm-ticket .panel-head { padding-left: 2px; }
 .tm-scen { height: 24px; max-width: 110px; }
@@ -222,7 +219,6 @@ button.tm-lvl:hover { background: var(--bg3); }
 .tm-fill { display: flex; flex-wrap: wrap; gap: 2px 12px; }
 .tm-approval { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
 
-/* ---------- bottom tabs ---------- */
 .tm-tabs .panel-head { padding-left: 2px; }
 .tm-tabs .panel-title { overflow: hidden; }
 .tm-tabs .panel-body { display: flex; flex-direction: column; }

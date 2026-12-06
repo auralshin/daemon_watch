@@ -7,7 +7,7 @@ import { roundPerpPx, roundSize } from "../../lib/hl-core.ts";
 import { useAssetCtx, useMid, type PerpMeta } from "../../lib/hl.ts";
 import { useHotkeys } from "../../lib/keys.ts";
 import { blockOf, venueName, venuesOf, type KindLimits } from "../../lib/venues.ts";
-import { Button, Field, GateDots, GateRail, Icon, Input, Meter, Panel, Pill, Select, Switch, Tabs, checksVerdict, gateLabel, toast, withAdmin } from "../../ui/index.ts";
+import { Button, Field, GateDots, GateRail, Icon, Input, Meter, Panel, Pill, Select, Switch, Tabs, UntrustedText, checksVerdict, gateLabel, toast, withAdmin } from "../../ui/index.ts";
 import type { OrderRow } from "./feed.ts";
 import {
   LEND_ASSETS,
@@ -638,7 +638,11 @@ function ApprovalFlow({ id, stale, onExecute, busy }: { id: string; stale: boole
         <span className="grow" />
         <Pill tone={status === "approved" ? "guard" : status === "rejected" || expired ? "down" : "warn"}>{expired ? "expired" : status}</Pill>
       </div>
-      {a && <div className="t-12 dim">{a.reason} · expires in {fmtAge(Math.max(0, a.expiresAt - now))}</div>}
+      {a && (
+        <div className="t-12 dim">
+          <UntrustedText text={a.reason} variant="inline" maxChars={120} /> · expires in {fmtAge(Math.max(0, a.expiresAt - now))}
+        </div>
+      )}
       {stale && <div className="t-12 warn">The ticket changed. The approval covers the original order only, so change it back to place it.</div>}
       <div className="row">
         {status === "pending" && !expired && (

@@ -121,7 +121,6 @@ export function writeAuth(p: Paths, a: Auth): void {
   renameSync(tmp, p.auth);
 }
 
-// ---------- keys: flag > auth.json > environment ----------
 export type KeySource = "flag" | "auth.json" | "env";
 export type Resolved = { value: string; source: KeySource } | undefined;
 export const PROVIDER_ENV: Record<ProviderName, { apiKey: string; baseUrl?: string; models: string }> = {

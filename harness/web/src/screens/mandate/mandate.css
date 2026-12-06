@@ -11,7 +11,6 @@
 .md-line { margin: 0; padding: 8px 12px; }
 .md-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 
-/* ---------- header line ---------- */
 .md-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding: 10px 12px; }
 .md-head-id { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
 .md-facts { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0; min-width: 0; }
@@ -19,7 +18,6 @@
 .md-fact dd, .md-signer, .md-hash { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin: 0; min-width: 0; }
 .md-fact dd { min-height: 24px; }
 
-/* ---------- approvals ---------- */
 .md-appr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; padding: 10px 12px; border-top: 1px solid var(--line); }
 .md-appr:first-child { border-top: 0; }
 .md-appr-what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-width: 0; }
@@ -31,7 +29,6 @@
 .md-more > summary { width: max-content; cursor: pointer; font-size: 12px; line-height: 16px; color: var(--text1); }
 .md-more[open] > summary { margin-bottom: 8px; }
 
-/* ---------- limits ---------- */
 /* Columns, not grid: groups of uneven height pack without holes. */
 .md-limits { columns: 320px; column-gap: 32px; }
 .md-lgroup { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; break-inside: avoid; min-width: 0; }
@@ -40,7 +37,6 @@
 .md-lrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 .md-lrow-read { margin-left: auto; font-size: 12px; line-height: 16px; white-space: nowrap; }
 
-/* ---------- integrity and ENS ---------- */
 .md-verdict { margin: 0; padding: 10px 12px 6px; font-weight: 600; }
 /* ENS values wrap; the copy button is taller than a text line, so its cell has less padding. */
 .md-wrap .table td { height: auto; padding-block: 5px; white-space: normal; vertical-align: top; overflow-wrap: anywhere; }
@@ -61,11 +57,9 @@
   .md-wrap .table td:nth-child(2) { grid-area: 2 / 1 / auto / -1; padding-bottom: 4px; }
 }
 
-/* ---------- operator controls ---------- */
 .md-ops { display: flex; flex-wrap: wrap; gap: 8px; }
 .md-note { margin: 8px 0 0; }
 
-/* ---------- memory ---------- */
 .md-list { display: flex; flex-direction: column; max-height: 640px; overflow: auto; }
 .md-mem { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); }
 .md-mem:first-child { border-top: 0; }

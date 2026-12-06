@@ -116,7 +116,7 @@ function ApprovalRow({ a, now, adminEnabled, onDone }: { a: Approval; now: numbe
         </span>
         <span className="num md-appr-usd">{fmtUsd(a.usdNotional)}</span>
         <span className="t-12 muted md-errtext">
-          Requested by {a.requestedBy} · {a.reason} · <span className={`num ${left < 60_000 ? "down" : ""}`}>expires in {fmtAge(left)}</span>
+          Requested by <UntrustedText text={a.requestedBy} variant="inline" maxChars={60} /> · <UntrustedText text={a.reason} variant="inline" maxChars={120} /> · <span className={`num ${left < 60_000 ? "down" : ""}`}>expires in {fmtAge(left)}</span>
         </span>
       </div>
       <div className="md-appr-act">

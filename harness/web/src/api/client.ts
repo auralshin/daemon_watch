@@ -1,4 +1,4 @@
-// Typed client for every JSON endpoint in BUILD-PLAN section 7 (/mcp is MCP streamable HTTP, not covered).
+// Typed client for JSON API endpoints.
 import { isSessionId, parseAnalytics, parseSession, parseSessions, parseWatch } from "./parse.ts";
 import { clearAdminToken, getAdminToken } from "./token.ts";
 import type {

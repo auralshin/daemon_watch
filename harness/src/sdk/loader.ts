@@ -82,7 +82,6 @@ export async function loadPlugins(specs: readonly string[], opts: { builtins?: r
   return collect(entries);
 }
 
-// ---------- home extensions ----------
 const isCode = (f: string) => /\.(ts|js|mjs)$/.test(f) && !/\.(test|spec|d)\.[mc]?[tj]s$/.test(f);
 
 /** The files a package or extension folder asks to load: package.json "mandate.extensions", else its main entry, else index. */
@@ -136,7 +135,6 @@ export async function loadHomeExtensions(home: string, opts: { builtins?: readon
   return { set: await loadPlugins(extensions, { builtins: opts.builtins, cwd: opts.cwd }), extensions };
 }
 
-// ---------- secrets ----------
 /** env: false skips the generated env name (host aliases still apply). */
 export type SecretSource = (venue: VenueId, name: string, opts?: { env?: boolean }) => string | undefined;
 export type AuthVenues = Readonly<Record<VenueId, Readonly<Record<string, string>>>>;
@@ -161,8 +159,7 @@ export function secretSource(o: { auth?: AuthVenues; env?: Readonly<Record<strin
   };
 }
 
-// ---------- adapters ----------
-/** Kill switch for every venue, including off-chain ones the on-chain pause cannot reach (C9). */
+/** Kill switch for every venue, including off-chain ones the on-chain pause cannot reach. */
 export function withPause<A extends Action>(a: VenueAdapter<A>, paused: () => boolean): VenueAdapter<A> {
   // Patch in place: a spread copy would drop class methods and break #private fields.
   const policy = a.policy.bind(a);

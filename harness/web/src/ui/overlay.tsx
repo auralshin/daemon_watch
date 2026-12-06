@@ -7,7 +7,6 @@ import { Button, Input, type Tone } from "./basics.tsx";
 import { Icon, type IconName } from "./icons.tsx";
 import { syncModal } from "./modal.ts";
 
-// ---------- Dialog ----------
 export type DialogProps = {
   open: boolean;
   onClose: () => void;
@@ -52,7 +51,6 @@ export function Dialog({ open, onClose, title, children, footer, width = 460, to
   );
 }
 
-// ---------- Toast ----------
 export type ToastInput = { title: ReactNode; body?: ReactNode; tone?: Tone; ttlMs?: number };
 type ToastItem = ToastInput & { id: number };
 let toasts: ToastItem[] = [];
@@ -98,7 +96,6 @@ export function ToastHost() {
   );
 }
 
-// ---------- HoldToArm ----------
 export type HoldToArmProps = {
   onArm: () => void;
   label: ReactNode;
@@ -165,7 +162,6 @@ export function HoldToArm({ onArm, label, holdMs = 800, tone = "down", disabled,
   );
 }
 
-// ---------- Admin token prompt ----------
 type Prompt = { reason: string; resolve: (t: string | null) => void } | null;
 let prompt: Prompt = null;
 const promptListeners = new Set<() => void>();
@@ -243,7 +239,6 @@ export function AdminPromptHost() {
   );
 }
 
-// ---------- Kill switch ----------
 /** Confirm dialog for pausing or resuming the agent (registry pause + AgentAccount pause). */
 export function KillSwitchDialog({ open, onClose, paused }: { open: boolean; onClose: () => void; paused: boolean }) {
   const [busy, setBusy] = useState(false);

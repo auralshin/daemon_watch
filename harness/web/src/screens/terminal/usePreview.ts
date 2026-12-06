@@ -1,5 +1,5 @@
 // Live preview of the ticket through POST /api/ticket/preview: 300 ms debounce, in-flight request aborted on edit.
-// Keyed on the serialized action only, so socket-driven re-renders never re-arm it (critique C22: preview weight).
+// Keyed on the serialized action only, so socket-driven re-renders never re-arm it.
 import { useEffect, useRef, useState } from "react";
 import { ApiError, api } from "../../api/client.ts";
 import type { Action, PipelineResult } from "../../api/types.ts";

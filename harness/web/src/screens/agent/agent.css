@@ -10,7 +10,6 @@
 }
 .ag > .panel { min-height: 0; }
 
-/* ---------- new run ---------- */
 .ag-form { gap: 12px; }
 .ag-prompt { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; cursor: help; }
 .ag-poison { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
@@ -18,7 +17,6 @@
 .ag-poison .switch { color: var(--text0); }
 .ag-poison[data-on] .switch { color: var(--down); }
 
-/* ---------- run log ---------- */
 .ag-center { grid-column: 2; grid-row: 1 / -1; container-type: inline-size; }
 .ag-center .panel-head { padding-left: 2px; }
 .ag-center .panel-title { overflow: hidden; }
@@ -91,7 +89,6 @@
   .ag-row[data-span="subject"] .ag-result { grid-column: subject-start / result-end; }
 }
 
-/* ---------- saved sessions ---------- */
 /* The first message takes the spare width and is cut with an ellipsis; cells stay on one line. */
 .ag-sess-title { width: 100%; max-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ag-transcript { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; }
@@ -99,7 +96,6 @@
 .ag-sess-meta { flex-wrap: wrap; }
 .ag-turns { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 
-/* ---------- watch mode (when configured) over memory: as tall as their content, under the form ---------- */
 .ag-right { grid-column: 1; grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: var(--gap); min-height: 0; max-height: 100%; }
 .ag-right > .ag-mem-panel { min-height: 0; }
 /* The column is narrow: the title is never cut, the filter tabs sit closer and scroll if they must. */

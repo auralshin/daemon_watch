@@ -6,7 +6,6 @@
 .lab-tabs, .lab-bs { grid-column: 1 / -1; }
 .lab-tabs { border-bottom: 1px solid var(--line); }
 
-/* ---------- setup form ---------- */
 .lab-form { display: flex; flex-direction: column; }
 .lab-sec { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); }
 .lab-sec:first-child { padding-top: 0; border-top: 0; }
@@ -27,7 +26,6 @@
 .lab-scen-desc { display: block; font-size: 12px; line-height: 16px; color: var(--text2); }
 .lab-foot { display: flex; flex-direction: column; gap: 8px; }
 
-/* ---------- results ---------- */
 .lab-main .panel-body { display: flex; flex-direction: column; }
 .lab-progress { position: absolute; inset: 0 0 auto 0; height: 2px; overflow: hidden; z-index: 2; }
 .lab-progress::after { content: ""; position: absolute; top: 0; bottom: 0; width: 35%; background: var(--text1); animation: lab-indeterminate 1.1s var(--ease-io) infinite; }
@@ -65,7 +63,6 @@
 }
 .lab-reason { max-width: 420px; overflow: hidden; text-overflow: ellipsis; }
 
-/* ---------- option pricing ---------- */
 .lab-bs-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px 24px; }
 .lab-bs-form { display: flex; flex-direction: column; gap: 10px; }
 .lab-bs-out { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
