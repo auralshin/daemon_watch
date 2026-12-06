@@ -2,7 +2,7 @@
 
 <img src="assets/logo.png" alt="Daemon Watch" width="160" />
 
-<h1>Daemon Watch</h1>
+<h1>Daemon's Watch</h1>
 
 <p>
   <strong>A bounded autonomous trading agent harness with on-chain and off-chain policy enforcement.</strong>
